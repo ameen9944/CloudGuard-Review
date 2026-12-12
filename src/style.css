@@ -494,6 +494,18 @@ section {
   --fg: #007a56;
   --bg: #dcf8eb;
 }
+.priority-High {
+  --fg: #bc432c;
+  --bg: #feece7;
+}
+.priority-Medium {
+  --fg: #ba4319;
+  --bg: #fff0e5;
+}
+.priority-Low {
+  --fg: #08765a;
+  --bg: #dcf8ed;
+}
 td strong {
   color: #191934;
   margin-bottom: 5px;

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { request } from "./api";
 import Editor from "./Editor";
-import { status, totals, actions, providers } from "../shared";
+import { status, totals, actions, providers, priority } from "../shared";
 import "./style.css";
 const rs = (n) => "₹" + n.toLocaleString("en-IN");
 function download(rows) {
@@ -28,6 +28,7 @@ function download(rows) {
       "Owner",
       "Finding",
       "Status",
+      "Priority",
       "Estimate INR",
       "Reported INR",
       "Review UTC",
@@ -38,6 +39,7 @@ function download(rows) {
       r.owner,
       r.type,
       status(r),
+      priority(r.amount),
       r.amount,
       r.actual ?? "",
       r.until ?? "",
@@ -58,6 +60,7 @@ function App() {
   const [query, search] = useState("");
   const [filter, select] = useState("");
   const [provider, pick] = useState("");
+  const [priorityFilter, setPriorityFilter] = useState("");
   const [editor, edit] = useState(null);
   const [message, setMessage] = useState("Loading…");
   const [today, setToday] = useState(new Date().toISOString().slice(0, 10));
@@ -81,6 +84,7 @@ function App() {
     (r) =>
       (!filter || filter === state(r)) &&
       (!provider || r.provider === provider) &&
+      (!priorityFilter || priority(r.amount) === priorityFilter) &&
       [r.owner, r.resource, r.type].some((s) =>
         s.toLowerCase().includes(query.trim().toLowerCase()),
       ),
@@ -89,6 +93,7 @@ function App() {
     select(f);
     pick("");
     search("");
+    setPriorityFilter("");
   }
   return (
     <>
@@ -205,6 +210,16 @@ function App() {
                   <option key={s}>{s}</option>
                 ))}
               </select>
+              <select
+                aria-label="Priority"
+                value={priorityFilter}
+                onChange={(e) => setPriorityFilter(e.target.value)}
+              >
+                <option value="">All priorities</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
               <button aria-label="Export CSV" onClick={() => download(shown)}>
                 <Download />
                 CSV
@@ -219,6 +234,7 @@ function App() {
                     "Resource / team",
                     "Finding",
                     "Status",
+                    "Priority",
                     "Est. / month",
                     "",
                   ].map((x) => (
@@ -237,6 +253,11 @@ function App() {
                     <td>
                       <span className={"tag " + state(r)}>{state(r)}</span>
                       {r.until && <div>{r.until}</div>}
+                    </td>
+                    <td>
+                      <span className={"tag priority-" + priority(r.amount)}>
+                        {priority(r.amount)}
+                      </span>
                     </td>
                     <td>
                       {rs(r.amount)}

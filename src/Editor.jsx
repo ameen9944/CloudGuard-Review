@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { X } from "lucide-react";
-import { types, providers, actions } from "../shared";
+import { types, providers, actions, priority } from "../shared";
 import { request } from "./api";
 function options(list) {
   return list.map((x) => <option key={x}>{x}</option>);
@@ -52,6 +52,11 @@ export default function Editor({ row, close, save }) {
             <>
               <p>
                 {row.owner} · {row.provider} · {row.type}
+              </p>
+              <p>
+                <span className={"tag priority-" + priority(row.amount)}>
+                  {priority(row.amount)}
+                </span>
               </p>
               <small>REVIEW HISTORY</small>
               {!row.history.length && <p>No decisions yet.</p>}

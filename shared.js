@@ -15,3 +15,8 @@ export function totals(rows) {
     { potential: 0, verified: 0, deferred: 0 },
   );
 }
+export function priority(amount) {
+  if (amount >= 5000) return "High";
+  if (amount >= 2000) return "Medium";
+  return "Low";
+}
