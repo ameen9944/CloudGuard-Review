@@ -1,0 +1,24 @@
+{
+  "name": "cloudguard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && node server/start.js",
+    "build": "vite build",
+    "test": "node --test",
+    "demo": "npm run build && node server/start.js --demo"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "express": "^5.1.0",
+    "mongodb": "^6.17.0",
+    "dotenv": "^16.5.0",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5",
+    "mongodb-memory-server-core": "^10.2.0",
+    "prettier": "^3.5.3"
+  }
+}
