@@ -9,16 +9,16 @@
     "demo": "npm run build && node server/start.js --demo"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "express": "^5.1.0",
-    "mongodb": "^6.17.0",
     "dotenv": "^16.5.0",
-    "lucide-react": "0.468.0"
+    "express": "^5.1.0",
+    "lucide-react": "0.468.0",
+    "mongodb": "^7.10.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "vite": "^6.3.5",
-    "mongodb-memory-server-core": "^10.2.0",
-    "prettier": "^3.5.3"
+    "mongodb-memory-server-core": "^12.0.0",
+    "prettier": "^3.5.3",
+    "vite": "^6.3.5"
   }
 }
