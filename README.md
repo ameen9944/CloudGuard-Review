@@ -63,16 +63,29 @@ npm test runs test/review.test.js with Node's test runner and temporary MongoDB.
 
 Single-user localhost prototype with no authentication. Records are retained for history. Resource metadata is fixed after creation. One resource per provider and ID is assumed. Filtering runs in the browser. No live cloud scanner, billing verification, AI integration or cloud actions. A future adapter could translate an authorized recommendation feed into the POST schema after adding authentication and account scoping.
 
+## Savings priority
+
+The dashboard calculates priority from the original monthly estimate. It helps reviewers decide what to look at first. A high estimate alone does not establish that a resource is safe to remove.
+
+| Monthly estimate | Priority |
+| --- | --- |
+| Below ₹2,000 | Low |
+| ₹2,000 through ₹4,999 | Medium |
+| ₹5,000 or more | High |
+
+The table, review dialog, priority filter and CSV use the same calculation. The filter changes which records appear in the table and export. The summary cards still show the full portfolio.
+
+### Reproduce the priority checks
+
+Start a fresh demo. With all providers and statuses selected, expect one High, two Medium and four Low findings. Select Medium and export CSV. The two resources should be payments-staging and qa-runner-07. Clear the filter before starting the review walkthrough.
+
 ## AI development experience
 
-ChatGPT assisted with design, implementation, tests, browser checks and documentation.
+ChatGPT helped with the initial MERN implementation, testing, review of suggestions and documentation. I used Frigga's Code0 (CodeZero) extension in VS Code to analyse the existing project and develop the priority feature.
 
-### Code0 activity log
-
-Pending hands-on work in VS Code. Replace this note and the pending cells with actual findings before submission.
-
-| Task | Code0 assistance | Independent check | Outcome |
-| --- | --- | --- | --- |
-| Trace a review | Pending | Pending | Pending |
-| Check savings arithmetic | Pending | Pending | Pending |
-| Extend validation tests | Pending | Pending | Pending |
+| Activity | How Code0 helped | What I checked and the outcome |
+| --- | --- | --- |
+| Understand the application | Traced how a form submission reaches the API and explained the savings calculation in shared.js. | I added an AWS finding for ₹1,500. Potential rose from ₹12,600 to ₹14,100 and verified stayed at ₹5,100. |
+| Design the priority calculation | Initially proposed storing a priority field in MongoDB. After reviewing that suggestion with ChatGPT, I asked Code0 to calculate it from the estimate. | I reviewed the revised plan before approval and checked that the ₹1,500 record displayed Low. The feature uses a shared function without a database migration. |
+| Develop the interface | Added priority badges, a dropdown, a read-only display in the dialog and a CSV column. | I checked that the table displayed the new column and coloured badge, and that the dropdown remained visible in the narrow browser layout. |
+| Test the thresholds | Created test/priority.test.js with cases for 1, 1999, 2000, 4999, 5000 and 5001 rupees. | I reran npm test locally and saw zero failures. Running npm run demo also rebuilt the frontend successfully and loaded the seven sample findings. |
